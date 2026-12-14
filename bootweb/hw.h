@@ -280,4 +280,11 @@ int bootweb_restore_oem_boot(char *msg_buf, size_t msg_sz);
 /* Ethernet & HTTP recovery server (eth_httpd.c) */
 void bootweb_server_run(const uint8_t mac[6], const char *sn);
 
+/* ===== 追加内容开始：F7610UV3 / ZX279133 支持 ===== */
+
+#ifdef SOC_ZX279133
+#include "hw_f7610uv3.h"
+#endif
+
+/* ===== 追加内容结束 ===== */
 #endif
