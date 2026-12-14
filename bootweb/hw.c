@@ -1,3 +1,9 @@
+/* 追加 */
+#ifdef SOC_ZX279133
+#include "hw_f7610uv3.h"
+#include "eth_zx279133_hw.h"
+#endif
+
 /* SPDX-License-Identifier: GPL-2.0 */
 #include "hw.h"
 #include <stdarg.h>
