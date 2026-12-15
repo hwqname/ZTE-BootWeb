@@ -1,3 +1,30 @@
+# ===== 追加内容开始：F7610UV3 / ZX279133 =====
+
+# 交叉编译器（根据实际工具链调整）
+CROSS_COMPILE ?= aarch64-linux-gnu-
+CC = $(CROSS_COMPILE)gcc
+STRIP = $(CROSS_COMPILE)strip
+
+# 机型选择，默认 ZX279133
+SOC ?= ZX279133
+
+ifeq ($(SOC),ZX279133)
+    CFLAGS += -DSOC_ZX279133
+    TARGET := bootweb_f7610uv3
+    # F7610UV3 专属源文件（如有）
+    SRCS += hw_f7610uv3.c
+endif
+
+# 原有的 ZX279131 / ZX279132 分支保持不动
+# ifeq ($(SOC),ZX279131)
+#     ...
+# endif
+# ifeq ($(SOC),ZX279132)
+#     ...
+# endif
+
+# ===== 追加内容结束 =====
+
 ifeq ($(shell command -v aarch64-linux-gnu-gcc 2>/dev/null),)
 OPENWRT_STAGING ?= $(firstword $(wildcard /home/wen/WorkBuddy/openwrt/staging_dir /home/wen/WorkBuddy/openwrt1/openwrt/staging_dir))
 export STAGING_DIR ?= $(OPENWRT_STAGING)
